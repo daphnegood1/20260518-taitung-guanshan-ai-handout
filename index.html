@@ -1,0 +1,756 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>讓AI幫你把在地的好故事，說給更多人聽｜關山秋收活動 AI 行銷講義</title>
+  <style>
+    :root {
+      --ink: #25211d;
+      --muted: #6f665b;
+      --paper: #fffaf1;
+      --line: #e6d8c4;
+      --green: #2f6f5e;
+      --rice: #f7d878;
+      --clay: #b95836;
+      --blue: #286f8f;
+      --cream: #fff4dc;
+      --shadow: 0 18px 45px rgba(51, 42, 31, .12);
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      font-family: "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif;
+      line-height: 1.75;
+      background:
+        linear-gradient(135deg, rgba(247, 216, 120, .18), rgba(47, 111, 94, .08)),
+        var(--paper);
+    }
+
+    a { color: inherit; }
+
+    img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .hero {
+      min-height: 86vh;
+      display: grid;
+      place-items: end start;
+      padding: 28px;
+      background:
+        linear-gradient(90deg, rgba(22, 31, 23, .78), rgba(22, 31, 23, .25)),
+        url("https://www.gsbnb.com.tw/photodata/20251019213951_628a10.jpg") center/cover;
+      color: #fff;
+    }
+
+    .hero-inner {
+      width: min(1120px, 100%);
+      margin: 0 auto;
+      padding: 12vh 0 10vh;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      color: var(--rice);
+      margin-bottom: 16px;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 38px;
+      height: 3px;
+      background: var(--rice);
+      border-radius: 99px;
+    }
+
+    h1, h2, h3 {
+      margin: 0;
+      line-height: 1.22;
+      letter-spacing: 0;
+    }
+
+    h1 {
+      max-width: 920px;
+      font-size: clamp(2.2rem, 6vw, 5.3rem);
+      font-weight: 900;
+    }
+
+    .hero p {
+      max-width: 760px;
+      margin: 22px 0 0;
+      font-size: clamp(1.05rem, 2vw, 1.35rem);
+      color: rgba(255, 255, 255, .9);
+    }
+
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(255, 250, 241, .94);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(14px);
+    }
+
+    .nav-inner {
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto;
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 12px 0;
+    }
+
+    .nav a {
+      flex: 0 0 auto;
+      text-decoration: none;
+      padding: 8px 12px;
+      border: 1px solid transparent;
+      border-radius: 6px;
+      font-size: .95rem;
+      color: var(--muted);
+    }
+
+    .nav a:hover {
+      border-color: var(--line);
+      color: var(--ink);
+      background: #fff;
+    }
+
+    main {
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    section {
+      padding: 68px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .section-head {
+      display: grid;
+      grid-template-columns: minmax(0, .78fr) minmax(280px, .42fr);
+      gap: 28px;
+      margin-bottom: 28px;
+      align-items: end;
+    }
+
+    .kicker {
+      color: var(--clay);
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    h2 { font-size: clamp(1.9rem, 4vw, 3rem); }
+    h3 { font-size: 1.2rem; }
+
+    .lead {
+      color: var(--muted);
+      margin: 0;
+      font-size: 1.06rem;
+    }
+
+    .grid {
+      display: grid;
+      gap: 18px;
+    }
+
+    .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+    .card {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .card-body { padding: 20px; }
+
+    .visual {
+      aspect-ratio: 4 / 3;
+      background: var(--cream);
+    }
+
+    .tag {
+      display: inline-block;
+      margin: 0 6px 8px 0;
+      padding: 3px 8px;
+      border-radius: 5px;
+      background: #f2eadc;
+      color: #554a3f;
+      font-size: .86rem;
+      font-weight: 700;
+    }
+
+    .event {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .event-panel {
+      padding: 28px;
+      background: linear-gradient(135deg, var(--green), #245247);
+      color: #fff;
+    }
+
+    .event-panel strong {
+      display: block;
+      font-size: 2.2rem;
+      line-height: 1.1;
+      margin: 10px 0;
+      color: var(--rice);
+    }
+
+    .event-list {
+      margin: 0;
+      padding: 24px 28px;
+      list-style: none;
+    }
+
+    .event-list li {
+      padding: 12px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .event-list li:last-child { border-bottom: 0; }
+
+    .flow {
+      counter-reset: step;
+      display: grid;
+      gap: 14px;
+    }
+
+    .step {
+      display: grid;
+      grid-template-columns: 54px 1fr;
+      gap: 16px;
+      align-items: start;
+      padding: 20px;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+    }
+
+    .step::before {
+      counter-increment: step;
+      content: counter(step);
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      color: #fff;
+      background: var(--green);
+      font-weight: 900;
+    }
+
+    .prompt {
+      background: #221f1b;
+      color: #fff7e8;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid #3c342c;
+      margin-top: 14px;
+    }
+
+    .prompt-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: center;
+      padding: 10px 12px;
+      border-bottom: 1px solid #3c342c;
+      color: #f7d878;
+      font-weight: 800;
+    }
+
+    button.copy {
+      border: 0;
+      color: #1d1b18;
+      background: var(--rice);
+      border-radius: 5px;
+      padding: 6px 10px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    pre {
+      margin: 0;
+      padding: 14px;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      font: 500 .95rem/1.7 "Microsoft JhengHei", system-ui, sans-serif;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 760px;
+    }
+
+    th, td {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: #f2eadc;
+      color: #4c4034;
+    }
+
+    .checklist {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .check {
+      padding: 16px;
+      border: 1px solid var(--line);
+      background: #fff;
+      border-radius: 8px;
+    }
+
+    .source-list {
+      padding-left: 1.2em;
+      color: var(--muted);
+    }
+
+    footer {
+      padding: 42px 16px;
+      text-align: center;
+      color: #fff;
+      background: #25211d;
+    }
+
+    @media (max-width: 820px) {
+      .hero { min-height: 78vh; padding: 20px; }
+      .section-head, .event, .grid-2, .grid-3, .checklist {
+        grid-template-columns: 1fr;
+      }
+      section { padding: 48px 0; }
+      .step { grid-template-columns: 46px 1fr; padding: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero" id="top">
+    <div class="hero-inner">
+      <div class="eyebrow">台東關山在地業者 AI 行銷實作</div>
+      <h1>讓AI幫你把在地的好故事，說給更多人聽</h1>
+      <p>以每年 9-10 月左右的「秋收感恩 · 遊龍護圳」活動為共同主軸，帶著小農、旅宿、伴手禮、食品與體驗服務業者，當場做出可上架的活動素材。</p>
+    </div>
+  </header>
+
+  <nav class="nav" aria-label="課程導覽">
+    <div class="nav-inner">
+      <a href="#focus">活動主軸</a>
+      <a href="#examples">三個範例店家</a>
+      <a href="#plan">課程流程</a>
+      <a href="#prompts">可複製提示詞</a>
+      <a href="#output">成果任務</a>
+      <a href="#sources">資料來源</a>
+    </div>
+  </nav>
+
+  <main>
+    <section id="focus">
+      <div class="section-head">
+        <div>
+          <div class="kicker">共同情境</div>
+          <h2>把活動流量變成店家的故事、產品與預約</h2>
+        </div>
+        <p class="lead">本課程不只教 AI 工具，而是讓每位業者用同一個節慶情境，完成自己的商品文案、社群素材、體驗方案與行銷頁草稿。</p>
+      </div>
+
+      <div class="event">
+        <div class="event-panel">
+          <span>課堂範例主軸</span>
+          <strong>秋收感恩 · 遊龍護圳</strong>
+          <p>飲水思源、傳承關山心。課程將以「秋收食節嘉年華 × 夜訪關山 × 提燈護水圳」作為所有行銷實作的共用背景。</p>
+        </div>
+        <ul class="event-list">
+          <li><b>活動內容：</b>在地美食體驗、手作 DIY、燈籠巡圳、節目表演、點心補給、煙火秀。</li>
+          <li><b>顧客情境：</b>外地旅人來關山參加下午到晚上的活動，需要住宿、伴手禮、體驗與餐飲推薦。</li>
+          <li><b>店家任務：</b>把自己的服務放進活動行程，設計「活動前、活動中、活動後」都能用的素材。</li>
+          <li><b>安全原則：</b>練習使用模擬客戶資料，不貼真實個資；圖片與文字需標明來源或自行生成。</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="examples">
+      <div class="section-head">
+        <div>
+          <div class="kicker">示範店家</div>
+          <h2>選用三個網路素材較完整的業者</h2>
+        </div>
+        <p class="lead">一間民宿加上兩種不同業態，讓學員看到住宿、農遊體驗、在地甜品都能用同一個活動主題串起來。</p>
+      </div>
+
+      <div class="grid grid-3">
+        <article class="card">
+          <div class="visual">
+            <img src="https://www.gsbnb.com.tw/photodata/20251025113802_d79469.jpg" alt="茶田關舍民宿客房照片">
+          </div>
+          <div class="card-body">
+            <span class="tag">民宿</span>
+            <span class="tag">住宿導流</span>
+            <h3>茶田關舍民宿</h3>
+            <p>用作「活動前一晚入住、隔天深度旅行」範例。適合練習 Google 商家描述、活動住宿包裝、親子房型與早餐故事。</p>
+            <a href="https://www.gsbnb.com.tw/" target="_blank" rel="noopener">官方網站</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="visual">
+            <img src="https://www.taiwanfarm.org.tw/UploadImg/56/05.穿著安全防護服，近身體驗觀察「一滴蜂蜜的誕生」。.JPG" alt="蜜蜂盒子蜂巢觀察體驗">
+          </div>
+          <div class="card-body">
+            <span class="tag">農遊</span>
+            <span class="tag">親子體驗</span>
+            <h3>蜜蜂盒子</h3>
+            <p>用作「白天食農體驗、晚上遊龍護圳」範例。適合練習體驗服務設計、產品故事、親子客群文案與短影音分鏡。</p>
+            <a href="https://www.taiwanfarm.org.tw/zh-TW/Front/Farm/Detail/473" target="_blank" rel="noopener">場域介紹</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="visual">
+            <img src="https://www.guanshantrip.com.tw/photodata/20250425045841_e38410.jpg" alt="痴愛玉關山在地愛玉">
+          </div>
+          <div class="card-body">
+            <span class="tag">甜品</span>
+            <span class="tag">伴手禮</span>
+            <h3>痴愛玉</h3>
+            <p>用作「活動美食券、巡圳後清爽甜品、伴手禮推薦」範例。適合練習菜單文案、海報圖文與社群貼文。</p>
+            <a href="https://www.guanshantrip.com.tw/studio-artist.php?id=20" target="_blank" rel="noopener">關山農村故事頁</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="plan">
+      <div class="section-head">
+        <div>
+          <div class="kicker">課程流程</div>
+          <h2>四段實作，從被看見到可上架</h2>
+        </div>
+        <p class="lead">每段都以「秋收感恩 · 遊龍護圳」為情境，產出可直接貼到 Google 商家、FB、IG、LINE 或活動網頁的素材。</p>
+      </div>
+
+      <div class="flow">
+        <div class="step">
+          <div>
+            <h3>AI 第一課：把店家故事講清楚</h3>
+            <p>用 AI 整理店家定位、活動關聯、目標客群與關鍵字。產出 80 字店家介紹、3 個活動賣點、5 個搜尋關鍵字。</p>
+          </div>
+        </div>
+        <div class="step">
+          <div>
+            <h3>Google 商家與評論：讓旅人找得到、看得懂、敢預約</h3>
+            <p>練習 Google 商家更新貼文、評論回覆、活動 FAQ。重點是把「關山秋收、遊龍護圳、在地體驗」放入可搜尋文字。</p>
+          </div>
+        </div>
+        <div class="step">
+          <div>
+            <h3>社群圖文與海報：讓活動素材一眼有感</h3>
+            <p>用 AI 產出海報文字、圖片提示詞、短影音腳本。學員可用自己的店照或活動照做成 FB/IG/GMB 更新素材。</p>
+          </div>
+        </div>
+        <div class="step">
+          <div>
+            <h3>體驗服務與伴手禮企劃：做出一個能賣的活動方案</h3>
+            <p>把住宿、食農體驗、甜品或伴手禮包裝成「秋收限定方案」。最後完成一頁式行銷頁提示詞與成果發表。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="table-wrap" style="margin-top: 22px;">
+        <table>
+          <thead>
+            <tr>
+              <th>階段</th>
+              <th>AI 工具任務</th>
+              <th>現場產出</th>
+              <th>可上架位置</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>故事定位</td>
+              <td>摘要店家特色、活動連結、客群</td>
+              <td>店家故事卡、搜尋關鍵字</td>
+              <td>Google 商家簡介、官網、LINE</td>
+            </tr>
+            <tr>
+              <td>文案企劃</td>
+              <td>產出活動貼文、FAQ、評論回覆</td>
+              <td>3 篇貼文、5 題 FAQ、2 則評論回覆</td>
+              <td>FB、IG、Google 商家更新</td>
+            </tr>
+            <tr>
+              <td>視覺素材</td>
+              <td>撰寫海報與圖片生成提示詞</td>
+              <td>海報文案、圖片提示詞、短影音腳本</td>
+              <td>社群圖片、短影音、活動報名頁</td>
+            </tr>
+            <tr>
+              <td>方案上架</td>
+              <td>設計限定組合與行銷頁架構</td>
+              <td>秋收限定方案、一頁式網站提示詞</td>
+              <td>Canva、Gemini Canvas、Lovable、官網</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="prompts">
+      <div class="section-head">
+        <div>
+          <div class="kicker">Prompt 工作區</div>
+          <h2>課堂可直接複製的提示詞</h2>
+        </div>
+        <p class="lead">使用時把中括號內容換成自己的店名、商品、服務、照片或活動條件。</p>
+      </div>
+
+      <div class="grid grid-2">
+        <article class="card">
+          <div class="card-body">
+            <h3>1. 店家活動定位</h3>
+            <p>用於快速找出自己的活動主打方向。</p>
+            <div class="prompt">
+              <div class="prompt-head">複製提示詞 <button class="copy" data-copy>複製</button></div>
+              <pre>你是台東關山在地行銷顧問。請幫我把「[店名]」設計成「秋收感恩 · 遊龍護圳」活動期間適合推薦給旅人的店家故事。
+
+店家資料：
+- 產業類型：[民宿/農遊/甜品/伴手禮/餐飲/租車]
+- 主要商品或服務：[填入]
+- 目標客群：[親子/自行車旅人/銀髮族/返鄉家庭/青年旅客]
+- 可提供的照片或素材：[店面、商品、老闆、體驗、房間]
+
+請輸出：
+1. 80 字店家介紹
+2. 3 個活動期間主打賣點
+3. 5 個 Google 搜尋關鍵字
+4. 1 個適合放在 Google 商家的更新貼文
+5. 1 個需要補拍的照片清單</pre>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-body">
+            <h3>2. Google 評論回覆</h3>
+            <p>用於建立溫暖、不制式的客服回覆。</p>
+            <div class="prompt">
+              <div class="prompt-head">複製提示詞 <button class="copy" data-copy>複製</button></div>
+              <pre>你是「[店名]」的客服與公關小幫手。請針對以下 Google 評論寫一則可以直接貼上的回覆。
+
+品牌語氣：溫暖、在地、真誠，不要罐頭，不要過度誇張。
+活動背景：近期主打「秋收感恩 · 遊龍護圳」，希望旅人來關山時能體驗在地故事。
+
+評論星等：[1-5 星]
+評論內容：[貼上評論]
+
+請輸出：
+1. 直接可貼上的回覆
+2. 若是負評，請加上一句願意改善與聯絡方式
+3. 若是好評，請自然邀請客人下次活動期間再來
+4. 字數控制在 120 字以內</pre>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-body">
+            <h3>3. 活動海報圖片提示詞</h3>
+            <p>用於生成社群海報或給設計工具改圖。</p>
+            <div class="prompt">
+              <div class="prompt-head">複製提示詞 <button class="copy" data-copy>複製</button></div>
+              <pre>請幫我生成一張直式社群海報的圖片提示詞，主題是「秋收感恩 · 遊龍護圳」活動期間的 [店名] 推薦。
+
+視覺元素：
+- 關山稻田、黃昏水圳、手提燈籠、秋收氛圍
+- 商品或服務主角：[房型/蜂蜜體驗/愛玉甜品/便當/伴手禮]
+- 色彩：稻穗金、圳水藍、土地暖橘
+- 風格：真實攝影感、溫暖、適合台灣地方活動
+
+海報文字：
+主標：[填入活動優惠或店家主打]
+副標：[填入一句吸引旅人的話]
+行動呼籲：[預約/私訊/到店/報名]
+
+請輸出：
+1. 圖像生成提示詞
+2. 海報文字排版建議
+3. 避免出現的錯誤元素</pre>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-body">
+            <h3>4. 15 秒短影音腳本</h3>
+            <p>用於 Reels、Shorts、GMB 更新影片。</p>
+            <div class="prompt">
+              <div class="prompt-head">複製提示詞 <button class="copy" data-copy>複製</button></div>
+              <pre>請幫我寫一支 15 秒短影音腳本，目標是吸引旅人在「秋收感恩 · 遊龍護圳」活動期間順路來 [店名]。
+
+商品或服務：[填入]
+目標客群：[填入]
+影片素材：我有 [店面/商品/體驗/房間/老闆介紹/活動現場] 的照片或影片。
+
+請用表格輸出：
+- 秒數
+- 畫面
+- 字幕
+- 旁白
+- 音效或音樂建議
+
+限制：
+1. 開頭 3 秒要有吸引力
+2. 文字要適合手機觀看
+3. 最後要有明確行動呼籲
+4. 使用繁體中文</pre>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-body">
+            <h3>5. 秋收限定方案</h3>
+            <p>用於把商品與活動組成可販售內容。</p>
+            <div class="prompt">
+              <div class="prompt-head">複製提示詞 <button class="copy" data-copy>複製</button></div>
+              <pre>你是地方體驗商品設計師。請幫「[店名]」設計一個「秋收感恩 · 遊龍護圳」限定方案。
+
+店家資源：
+- 可提供的商品或服務：[填入]
+- 可合作的業者：[民宿/餐飲/甜品/農遊/租車]
+- 預估客單價：[填入]
+- 可接待人數：[填入]
+- 活動日期或期間：[填入]
+
+請輸出：
+1. 方案名稱 3 個
+2. 方案內容與流程
+3. 售價建議與加購項目
+4. 社群貼文一篇
+5. LINE 私訊回覆範本
+6. 需要準備的照片與表單</pre>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-body">
+            <h3>6. 一頁式活動網頁</h3>
+            <p>用於交給 Lovable、Gemini Canvas 或網站工具。</p>
+            <div class="prompt">
+              <div class="prompt-head">複製提示詞 <button class="copy" data-copy>複製</button></div>
+              <pre>我準備製作一個一頁式行銷活動網頁，推廣「[店名]」在「秋收感恩 · 遊龍護圳」期間的限定方案。
+
+請幫我寫給網站生成工具的完整提示詞，包含：
+1. 網站目標：吸引旅人預約、到店或私訊
+2. 視覺風格：台東關山、秋收稻田、夜間燈籠、水圳文化、溫暖在地感
+3. 必要區塊：首页主視覺、活動亮點、商品/服務介紹、方案內容、照片牆、常見問題、預約按鈕、店家資訊
+4. 互動功能：預約表單、LINE 私訊按鈕、Google Map、活動倒數、顧客評論區
+5. 文案語氣：真誠、親切、適合台灣旅人
+6. 手機版要求：按鈕明顯、文字不重疊、圖片載入快</pre>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="output">
+      <div class="section-head">
+        <div>
+          <div class="kicker">課堂成果</div>
+          <h2>每位學員帶走一組可用素材</h2>
+        </div>
+        <p class="lead">重點不是聽懂 AI，而是回去可以直接更新 Google 商家、社群與活動頁。</p>
+      </div>
+
+      <div class="checklist">
+        <div class="check"><b>店家故事卡</b><br>80 字介紹、活動關聯、5 個搜尋關鍵字。</div>
+        <div class="check"><b>Google 商家更新貼文</b><br>一篇活動貼文、一則好評回覆、一則負評回覆。</div>
+        <div class="check"><b>社群海報與短影音腳本</b><br>一張海報文案、一組圖片提示詞、一支 15 秒腳本。</div>
+        <div class="check"><b>秋收限定方案</b><br>方案名稱、內容流程、價格建議、預約話術。</div>
+        <div class="check"><b>一頁式網頁提示詞</b><br>可貼到 Lovable、Gemini Canvas 或其他網站工具。</div>
+        <div class="check"><b>成果發表</b><br>每組 3 分鐘說明：客群、素材、上架位置、下一步。</div>
+      </div>
+    </section>
+
+    <section id="sources">
+      <div class="section-head">
+        <div>
+          <div class="kicker">資料來源</div>
+          <h2>課程引用與圖片來源</h2>
+        </div>
+        <p class="lead">課堂示範僅用於教學。正式商業使用時，建議優先使用店家自有照片或確認授權。</p>
+      </div>
+
+      <ul class="source-list">
+        <li><a href="https://www.beclass.com/rid=305011e68c0f34fc2d63" target="_blank" rel="noopener">BeClass「秋收感恩 · 遊龍護圳」活動頁</a></li>
+        <li><a href="https://www.guanshan.gov.tw/news/detail/2561" target="_blank" rel="noopener">關山鎮公所活動訊息頁</a></li>
+        <li><a href="https://www.gsbnb.com.tw/" target="_blank" rel="noopener">茶田關舍民宿官方網站</a></li>
+        <li><a href="https://www.taiwanfarm.org.tw/zh-TW/Front/Farm/Detail/473" target="_blank" rel="noopener">台灣休閒農業發展協會：蜜蜂盒子</a></li>
+        <li><a href="https://www.guanshantrip.com.tw/studio-artist.php?id=20" target="_blank" rel="noopener">關山在地農村故事網：痴愛玉</a></li>
+        <li>使用者提供的 Google 文件教材：澎湖 Google 商家營運實戰與短影音行銷，已改寫為關山活動情境。</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <strong>AI 行銷講義網站｜台東關山秋收活動實作版</strong>
+    <div>課程重點：當場做出可用素材，回去就能直接上架。</div>
+  </footer>
+
+  <script>
+    document.querySelectorAll("[data-copy]").forEach((button) => {
+      button.addEventListener("click", async () => {
+        const prompt = button.closest(".prompt").querySelector("pre").innerText;
+        try {
+          await navigator.clipboard.writeText(prompt);
+          const old = button.textContent;
+          button.textContent = "已複製";
+          setTimeout(() => { button.textContent = old; }, 1400);
+        } catch (_error) {
+          button.textContent = "請手動複製";
+        }
+      });
+    });
+  </script>
+</body>
+</html>
